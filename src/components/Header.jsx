@@ -1,108 +1,97 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { host, workshop } from '../data/workshop.js'
+import { useActiveSection } from '../hooks/useActiveSection.js'
+import Arrow from './Arrow.jsx'
 
-const navItems = [
-    { label: 'Home', sectionId: 'home' },
-    { label: 'About', sectionId: 'about' },
-    { label: 'Organizers', sectionId: 'organizers' },
-    { label: 'Speakers', sectionId: 'speakers' },
-    { label: 'Programme', sectionId: 'program' },
-    { label: 'Details', sectionId: 'details' },
-    { label: 'Registration', sectionId: 'registration', isButton: true }
+const links = [
+    { id: 'about', label: 'About' },
+    { id: 'details', label: 'Topics' },
+    { id: 'organizers', label: 'Organizers' },
+    { id: 'speakers', label: 'Speakers' },
+    { id: 'program', label: 'Programme' }
 ]
+
+const sectionIds = [...links.map((link) => link.id), 'registration']
 
 function Header() {
     const [scrolled, setScrolled] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
+    const active = useActiveSection(sectionIds)
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20)
-        }
-
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        const update = () => setScrolled(window.scrollY > 8)
+        update()
+        window.addEventListener('scroll', update, { passive: true })
+        return () => window.removeEventListener('scroll', update)
     }, [])
 
     useEffect(() => {
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                setMenuOpen(false)
-            }
+        if (!menuOpen) return undefined
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') setMenuOpen(false)
         }
+        window.addEventListener('keydown', closeOnEscape)
+        return () => window.removeEventListener('keydown', closeOnEscape)
+    }, [menuOpen])
 
-        window.addEventListener('keydown', handleKeyDown)
-        return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [])
-
-    const scrollToSection = (e, sectionId) => {
-        e.preventDefault()
-        const element = document.getElementById(sectionId)
-        if (element) {
-            const offset = 80 // Account for fixed header
-            const elementPosition = element.getBoundingClientRect().top
-            const offsetPosition = elementPosition + window.pageYOffset - offset
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            })
-            setMenuOpen(false)
-        }
-    }
+    const closeMenu = () => setMenuOpen(false)
 
     return (
         <header
-            className={`header ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}
+            className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'is-open' : ''}`}
         >
-            <div className="container">
-                <nav className="navbar-content">
-                    <div className="navbar-brand">
-                        <img
-                            src="/assets/images/header_logos.png"
-                            alt="SPARC Workshop"
-                            className="navbar-logo"
-                        />
-                        <div className="brand-text">
-                            <h1 className="brand-title">SPARC Workshop</h1>
-                            <p className="brand-subtitle">Dec 18–19, 2026</p>
-                        </div>
-                    </div>
+            <div className="container site-header-bar">
+                <a className="brand" href="#home" onClick={closeMenu}>
+                    <img src={host.logo} alt="" width="32" height="35" />
+                    <span className="brand-name">{workshop.name}</span>
+                    <span className="brand-date">{workshop.datesShort}</span>
+                </a>
 
-                    <button
-                        type="button"
-                        className="mobile-menu-toggle"
-                        aria-label={
-                            menuOpen
-                                ? 'Close navigation menu'
-                                : 'Open navigation menu'
-                        }
-                        aria-expanded={menuOpen}
-                        aria-controls="primary-navigation"
-                        onClick={() => setMenuOpen((open) => !open)}
-                    >
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-
-                    <ul className="nav-links" id="primary-navigation">
-                        {navItems.map((item) => (
-                            <li key={item.sectionId}>
+                <nav
+                    className="site-nav"
+                    id="site-nav"
+                    aria-label="Sections of this page"
+                >
+                    <ul>
+                        {links.map((link) => (
+                            <li key={link.id}>
                                 <a
-                                    href={`#${item.sectionId}`}
-                                    onClick={(e) =>
-                                        scrollToSection(e, item.sectionId)
-                                    }
+                                    href={`#${link.id}`}
                                     className={
-                                        item.isButton ? 'btn-nav' : undefined
+                                        active === link.id ? 'is-active' : ''
                                     }
+                                    aria-current={
+                                        active === link.id ? 'true' : undefined
+                                    }
+                                    onClick={closeMenu}
                                 >
-                                    {item.label}
+                                    {link.label}
                                 </a>
                             </li>
                         ))}
                     </ul>
+                    <a
+                        className="button button-small"
+                        href="#registration"
+                        onClick={closeMenu}
+                    >
+                        Register
+                        <Arrow />
+                    </a>
                 </nav>
+
+                <button
+                    className="menu-button"
+                    type="button"
+                    aria-expanded={menuOpen}
+                    aria-controls="site-nav"
+                    onClick={() => setMenuOpen((open) => !open)}
+                >
+                    <span className="visually-hidden">
+                        {menuOpen ? 'Close menu' : 'Open menu'}
+                    </span>
+                    <span className="menu-button-lines" aria-hidden="true" />
+                </button>
             </div>
         </header>
     )

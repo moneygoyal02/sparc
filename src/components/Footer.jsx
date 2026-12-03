@@ -1,67 +1,75 @@
+import { credit, host, investigators, workshop } from '../data/workshop.js'
+
 function Footer() {
     return (
-        <footer className="footer">
+        <footer className="site-footer on-night">
             <div className="container">
-                <div className="footer-content">
-                    <div className="footer-col">
-                        <h4>Contact</h4>
-                        <p>Department of Mechanical Engineering</p>
-                        <p>
-                            Dr B R Ambedkar National Institute of Technology
-                            Jalandhar
+                <div className="footer-columns">
+                    <div className="footer-brand">
+                        <p className="footer-brand-name">
+                            <img
+                                src={host.logo}
+                                alt={host.logoAlt}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            {workshop.name}
                         </p>
-                        <p>Punjab, India - 144008</p>
-                        <a
-                            href="https://www.nitj.ac.in"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            www.nitj.ac.in
-                        </a>
+                        <p>
+                            {workshop.titleStart} {workshop.titleEnd}:{' '}
+                            {workshop.subtitle}
+                        </p>
+                        <p>{workshop.dates}</p>
                     </div>
-                    <div className="footer-col">
-                        <h4>Principal Investigator</h4>
+
+                    <div className="footer-column">
+                        <h2 className="label">Contact</h2>
+                        <p>{host.department}</p>
+                        <p>{host.institute}</p>
+                        <p>{host.address}</p>
                         <p>
-                            <strong>Dr. Rajan Kumar</strong>
-                        </p>
-                        <p>Assistant Professor (Coordinator)</p>
-                        <p>
-                            Email:{' '}
-                            <a href="mailto:rajank@nitj.ac.in">
-                                rajank@nitj.ac.in
+                            <a
+                                href={host.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                www.nitj.ac.in
                             </a>
                         </p>
-                        <p>Phone: +91-8894990325</p>
                     </div>
-                    <div className="footer-col">
-                        <h4>Co-Principal Investigator</h4>
-                        <p>
-                            <strong>Dr. Tangellapalli Srinivas</strong>
-                        </p>
-                        <p>Professor (Co-Coordinator)</p>
-                        <p>
-                            Email:{' '}
-                            <a href="mailto:srinivast@nitj.ac.in">
-                                srinivast@nitj.ac.in
-                            </a>
-                        </p>
-                        <p>Phone: +91-8056300923</p>
-                    </div>
-                </div>
-                <div className="footer-bottom">
-                    <p className="developer-credit">
-                        Developed by{' '}
-                        <a
-                            href="https://www.linkedin.com/in/money-goyal"
-                            target="_blank"
-                            rel="noopener noreferrer"
+
+                    {investigators.map((investigator) => (
+                        <div
+                            className="footer-column"
+                            key={investigator.heading}
                         >
-                            Money Goyal
-                        </a>
-                        <br />
-                        B.Tech Final-Year, Mechanical Engineering, NIT Jalandhar
-                    </p>
+                            <h2 className="label">{investigator.heading}</h2>
+                            <p>
+                                <strong>{investigator.name}</strong>
+                            </p>
+                            <p>{investigator.position}</p>
+                            <p>
+                                Email:{' '}
+                                <a href={`mailto:${investigator.email}`}>
+                                    {investigator.email}
+                                </a>
+                            </p>
+                            <p>Phone: {investigator.phone}</p>
+                        </div>
+                    ))}
                 </div>
+
+                <p className="footer-credit">
+                    Developed by{' '}
+                    <a
+                        href={credit.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {credit.name}
+                    </a>
+                    <span>{credit.detail}</span>
+                </p>
             </div>
         </footer>
     )

@@ -1,49 +1,34 @@
-import { lazy, Suspense } from 'react'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Collaboration from './components/Collaboration'
-import Organizers from './components/Organizers'
-import Speakers from './components/Speakers'
-import Details from './components/Details'
-import Registration from './components/Registration'
-import Footer from './components/Footer'
-import { useEnhancedMotion } from './hooks/useEnhancedMotion'
-
-const Program3D = lazy(() => import('./components/Program3D'))
-const ThreeBackground = lazy(() => import('./components/ThreeBackground'))
-const ParticleTrail = lazy(() => import('./components/ParticleTrail'))
+import About from './components/About.jsx'
+import Footer from './components/Footer.jsx'
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import Organizers from './components/Organizers.jsx'
+import Partners from './components/Partners.jsx'
+import Programme from './components/Programme.jsx'
+import Registration from './components/Registration.jsx'
+import Speakers from './components/Speakers.jsx'
+import Topics from './components/Topics.jsx'
+import { useReveal } from './hooks/useReveal.js'
 
 function App() {
-    const enhancedMotion = useEnhancedMotion()
+    useReveal()
 
     return (
-        <div className="App">
-            {enhancedMotion && (
-                <Suspense fallback={null}>
-                    <ParticleTrail />
-                    <ThreeBackground />
-                </Suspense>
-            )}
+        <div className="app">
+            <a className="skip-link" href="#about">
+                Skip to content
+            </a>
             <Header />
-            <Hero />
-            <Collaboration />
-            <About />
-            <Organizers />
-            <Speakers />
-            <Suspense
-                fallback={
-                    <section
-                        id="program"
-                        className="program-loading"
-                        aria-label="Programme schedule loading"
-                    />
-                }
-            >
-                <Program3D enableEffects={enhancedMotion} />
-            </Suspense>
-            <Details />
-            <Registration />
+            <main>
+                <Hero />
+                <Partners />
+                <About />
+                <Topics />
+                <Organizers />
+                <Speakers />
+                <Programme />
+                <Registration />
+            </main>
             <Footer />
         </div>
     )

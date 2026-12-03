@@ -1,0 +1,432 @@
+/*
+ * The body of the page. Every section has the same frame: a rule, a numbered
+ * label in the margin, then title and content.
+ */
+
+.section {
+    padding-bottom: var(--section-space);
+}
+
+.section-layout {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--line);
+}
+
+.section-label {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    align-self: start;
+    display: flex;
+    gap: 0.9rem;
+    padding-top: 0.6rem;
+}
+
+.section-number {
+    color: var(--accent-ink);
+}
+
+.section-head {
+    max-width: 46rem;
+    margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.section-title {
+    font-size: var(--size-title);
+}
+
+.section-lead {
+    max-width: 40rem;
+    margin-top: 1.25rem;
+    font-size: var(--size-lead);
+    line-height: 1.55;
+}
+
+/* A labelled row closing a section: target audience, committee */
+.aside-row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+}
+
+.aside-row > .label {
+    padding-top: 0.4rem;
+}
+
+.aside-row > p {
+    max-width: 40rem;
+    color: var(--ink);
+    font-size: var(--size-lead);
+    line-height: 1.55;
+}
+
+.group-label {
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.75rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+}
+
+/* ── Institutions ─────────────────────────────────────── */
+
+.partners {
+    padding-bottom: var(--section-space);
+}
+
+.partners-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+}
+
+.partner-logos,
+.partner-host {
+    display: flex;
+    align-items: center;
+    gap: 1rem 1.6rem;
+    min-height: 3.25rem;
+    margin-top: 0.9rem;
+}
+
+.partner-logos {
+    flex-wrap: wrap;
+}
+
+/* Logo files carry empty margins; the ratio crops each to its artwork. */
+.partner-logo {
+    width: auto;
+    object-fit: cover;
+}
+
+.partner-logo.is-tall {
+    height: 2.9rem;
+}
+
+.partner-logo.is-wide {
+    height: 1.75rem;
+}
+
+.partner-host img {
+    flex: none;
+    width: 3rem;
+    height: auto;
+}
+
+.partner-host p {
+    display: grid;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+    line-height: 1.4;
+}
+
+.partner-host strong {
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+}
+
+/* ── About ────────────────────────────────────────────── */
+
+.prose {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 43rem;
+}
+
+.prose-opening {
+    color: var(--ink);
+    font-size: var(--size-lead);
+    line-height: 1.55;
+}
+
+.campus {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    overflow: hidden;
+    border-radius: var(--radius-medium);
+    background: var(--paper-deep);
+}
+
+.campus img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2;
+    object-fit: cover;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 3vw, 2.75rem);
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.column {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--size-small);
+}
+
+.column-title {
+    margin-bottom: 0.6rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.35;
+}
+
+/* ── Topics ───────────────────────────────────────────── */
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.topic {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    padding: 1.5rem 0 1.9rem;
+    border-top: 1px solid var(--line);
+}
+
+.topic-number {
+    padding-top: 0.55rem;
+    color: var(--accent-ink);
+}
+
+.topic-title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--size-heading);
+    letter-spacing: -0.008em;
+    line-height: 1.15;
+}
+
+.topic p {
+    max-width: 30rem;
+    font-size: 0.97rem;
+}
+
+/* ── People ───────────────────────────────────────────── */
+
+.people {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.person .portrait {
+    width: 6.25rem;
+    margin-bottom: 1.1rem;
+}
+
+.person-role {
+    margin-bottom: 0.4rem;
+    color: var(--accent-ink);
+}
+
+.person-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+}
+
+.person-lines {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.5rem;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+    line-height: 1.45;
+}
+
+.committee {
+    columns: 3;
+    column-gap: clamp(1.25rem, 3vw, 2.25rem);
+    font-size: 0.95rem;
+}
+
+.committee li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+}
+
+/* The international experts, each with a biography */
+.expert {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.expert-name {
+    margin-bottom: 0.7rem;
+    font-size: 1.9rem;
+}
+
+.expert-designation {
+    font-size: var(--size-small);
+    line-height: 1.5;
+}
+
+.expert-affiliation {
+    margin-top: 0.5rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.expert-bio {
+    font-size: 0.97rem;
+    line-height: 1.7;
+}
+
+/* ── Programme ────────────────────────────────────────── */
+
+.notice {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    max-width: 40rem;
+    color: var(--ink);
+    font-size: var(--size-lead);
+    line-height: 1.55;
+}
+
+.notice::before {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-0.1em);
+}
+
+.days {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.day-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+.day-heading .display {
+    font-size: var(--size-heading);
+}
+
+.session {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.4rem 2rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.session-time {
+    padding-top: 0.3rem;
+}
+
+.session-label {
+    margin-bottom: 0.25rem;
+    color: var(--accent-ink);
+}
+
+.session-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.4;
+}
+
+.session-speaker {
+    margin-top: 0.2rem;
+    color: var(--ink-muted);
+    font-size: var(--size-small);
+}
+
+.session.is-break .session-title {
+    color: var(--ink-muted);
+    font-weight: 400;
+}
+
+/* ── Smaller screens ──────────────────────────────────── */
+
+@media (max-width: 1000px) {
+    .people {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .expert {
+        grid-template-columns: 7rem minmax(0, 1fr);
+    }
+
+    .expert-bio {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 900px) {
+    .section-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-label {
+        position: static;
+        margin-bottom: 1.5rem;
+        padding-top: 0;
+    }
+
+    .partners-row,
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .committee {
+        columns: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .topics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aside-row,
+    .session {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .expert {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .expert .portrait {
+        width: 6.5rem;
+    }
+
+    .expert-bio {
+        grid-column: auto;
+    }
+
+    .person .portrait {
+        width: 5rem;
+    }
+
+    .person-name {
+        font-size: 1.25rem;
+    }
+}

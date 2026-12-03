@@ -1,0 +1,119 @@
+/*
+ * Design tokens: every colour, typeface and measure on the site.
+ * Components use these names only; no colour is written anywhere else.
+ *
+ * The palette is paper, ink and one accent. To try another accent, set
+ * data-theme="cobalt" or data-theme="evergreen" on <html> in index.html.
+ */
+
+:root {
+    /* ── Colour ─────────────────────────────────────────── */
+    --paper: #f4f2ec; /* the page */
+    --paper-deep: #eae7de; /* quiet panels, image placeholders */
+    --surface: #fbfaf7; /* raised panels */
+    --ink: #15171a; /* headings, primary buttons */
+    --ink-soft: #3a3d42; /* body text */
+    --ink-muted: #696c70; /* secondary text */
+    --line: #dcd8ce; /* hairlines */
+
+    --accent: #e4532b; /* marks, fills, the 3D heat */
+    --accent-ink: #b23c16; /* the accent for small text on paper */
+    --on-accent: #15171a; /* text on an accent fill */
+
+    /* The closing section and footer are set on ink. */
+    --night: #15171a;
+    --night-raised: #1e2124;
+    --on-night: #f4f2ec;
+    --on-night-soft: #c9c7c0;
+    --on-night-muted: #a4a39d;
+    --night-line: #2e3135;
+    --accent-on-night: #e4532b; /* the accent for small text on ink */
+
+    /* The 3D cell cluster reads its colours from here. */
+    --scene-cell: #f1eee7;
+    --scene-cap: #cfcbc2;
+    --scene-tray: #dedad0;
+    --scene-warm: #f3b98f;
+    --scene-hot: #e4532b;
+    --scene-shadow: #2a2620;
+
+    /* ── Type ───────────────────────────────────────────── */
+    --font-display:
+        'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+    --font-text: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+    --size-hero: clamp(2.75rem, min(6.2vw, 9.2vh), 5.25rem);
+    --size-title: clamp(2.1rem, 3.8vw, 3.25rem);
+    --size-heading: clamp(1.45rem, 2vw, 1.75rem);
+    --size-lead: clamp(1.08rem, 1.35vw, 1.22rem);
+    --size-body: 1rem;
+    --size-small: 0.9rem;
+    --size-label: 0.72rem;
+
+    /* ── Space and shape ────────────────────────────────── */
+    --page-width: 73.75rem;
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --section-space: clamp(4.5rem, 9vw, 7.5rem);
+    --header-height: 4rem;
+
+    --radius-small: 0.5rem;
+    --radius-medium: 0.875rem;
+    --radius-pill: 999px;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ── Alternative accents ─────────────────────────────────── */
+
+[data-theme='cobalt'] {
+    --paper: #f3f4f6;
+    --paper-deep: #e7e9ee;
+    --surface: #fbfbfc;
+    --ink: #10141d;
+    --ink-soft: #363b47;
+    --ink-muted: #666b76;
+    --line: #d9dce3;
+    --accent: #2f55e6;
+    --accent-ink: #2748d8;
+    --on-accent: #ffffff;
+    --night: #10141d;
+    --night-raised: #191e29;
+    --on-night: #f3f4f6;
+    --on-night-soft: #c5c9d2;
+    --on-night-muted: #9da2ae;
+    --night-line: #2a303c;
+    --accent-on-night: #6f8cff;
+    --scene-cell: #eff1f4;
+    --scene-cap: #c9cdd6;
+    --scene-tray: #dcdfe6;
+    --scene-warm: #a9bbf4;
+    --scene-hot: #2f55e6;
+    --scene-shadow: #1c2233;
+}
+
+[data-theme='evergreen'] {
+    --paper: #f3f3ee;
+    --paper-deep: #e7e8df;
+    --surface: #fafaf6;
+    --ink: #111613;
+    --ink-soft: #363d38;
+    --ink-muted: #656c66;
+    --line: #d8dad0;
+    --accent: #1b7d59;
+    --accent-ink: #17694d;
+    --on-accent: #ffffff;
+    --night: #111613;
+    --night-raised: #19201c;
+    --on-night: #f3f3ee;
+    --on-night-soft: #c6c9c1;
+    --on-night-muted: #9ea39b;
+    --night-line: #2a322d;
+    --accent-on-night: #3fb488;
+    --scene-cell: #eff0ea;
+    --scene-cap: #c9ccc2;
+    --scene-tray: #dcded3;
+    --scene-warm: #a3d4bd;
+    --scene-hot: #1b7d59;
+    --scene-shadow: #1d241f;
+}

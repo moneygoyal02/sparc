@@ -1,95 +1,64 @@
-import { useParallax } from '../hooks/useParallax'
-import { useTypingEffect } from '../hooks/useTypingEffect'
+import { Fragment } from 'react'
+import { facts, workshop } from '../data/workshop.js'
+import Arrow from './Arrow.jsx'
+import CellScene from './CellScene.jsx'
+
+/** Keeps a hyphenated word such as “Next-Generation” on one line. */
+function withWholeWords(text) {
+    return text.split(' ').map((word, index) => (
+        <Fragment key={word}>
+            {index > 0 && ' '}
+            {word.includes('-') ? <span className="nowrap">{word}</span> : word}
+        </Fragment>
+    ))
+}
 
 function Hero() {
-    const titleParallax = useParallax(0.1)
-
-    const { displayedText } = useTypingEffect(
-        [
-            'SPARC Sponsored 2-Day Workshop',
-            'Advanced Battery Technologies',
-            'Modelling, Design & Thermal Management',
-            'December 18-19, 2026 at NIT Jalandhar'
-        ],
-        50,
-        30,
-        2500
-    )
-
     return (
         <section className="hero" id="home">
-            <div className="container">
-                {/* Sponsor & Scheme Logos */}
-                <div className="hero-logos-row">
-                    <div className="logo-item">
-                        <img
-                            src="/assets/images/sparc_coordinator_logo.svg"
-                            alt="SPARC National Coordinator"
-                            className="hero-logo"
-                            decoding="async"
-                        />
-                    </div>
+            <div className="container hero-layout">
+                <div className="hero-copy">
+                    <p className="label hero-kicker">{workshop.kicker}</p>
 
-                    <div className="logo-item">
-                        <img
-                            src="/assets/images/sparc_logo.png"
-                            alt="SPARC"
-                            className="hero-logo"
-                            decoding="async"
-                        />
-                    </div>
-                </div>
-
-                {/* Divider */}
-                <div className="hero-divider"></div>
-
-                {/* Workshop Title */}
-                <div
-                    className="hero-title-section"
-                    ref={titleParallax.ref}
-                    style={titleParallax.style}
-                >
-                    <div className="hero-tag typing-text">
-                        {displayedText}
-                        <span className="typing-cursor">|</span>
-                    </div>
-                    <h1 className="hero-main-title">
-                        Advanced Battery Technologies for Next-Generation Energy
-                        Storage: Modelling, Design, and Thermal Management
+                    <h1>
+                        <span className="display hero-title">
+                            {workshop.titleStart}{' '}
+                            <em>{withWholeWords(workshop.titleEnd)}</em>
+                            <span className="visually-hidden">:</span>
+                        </span>{' '}
+                        <span className="hero-subtitle">
+                            {workshop.subtitle}
+                        </span>
                     </h1>
+
+                    <div className="hero-actions">
+                        <a className="button" href="#registration">
+                            Register now
+                            <Arrow />
+                        </a>
+                        <a className="link" href="#details">
+                            Explore the topics
+                        </a>
+                    </div>
                 </div>
 
-                {/* Event Details */}
-                <div className="hero-details-grid">
-                    <div className="detail-box">
-                        <div className="detail-content">
-                            <span className="detail-label">WHEN</span>
-                            <span className="detail-value">
-                                December 18–19, 2026
-                            </span>
-                        </div>
-                    </div>
-                    <div className="detail-box">
-                        <div className="detail-content">
-                            <span className="detail-label">WHERE</span>
-                            <span className="detail-value">
-                                NIT Jalandhar, Punjab
-                            </span>
-                        </div>
-                    </div>
-                    <div className="detail-box">
-                        <div className="detail-content">
-                            <span className="detail-label">PARTICIPANTS</span>
-                            <span className="detail-value">60 Seats (In-Person)</span>
-                        </div>
-                    </div>
-                    <div className="detail-box">
-                        <div className="detail-content">
-                            <span className="detail-label">DEADLINE</span>
-                            <span className="detail-value">December 12, 2026</span>
-                        </div>
-                    </div>
+                <div className="hero-visual">
+                    <CellScene />
                 </div>
+            </div>
+
+            <div className="container">
+                <dl className="facts">
+                    {facts.map((fact) => (
+                        <div
+                            className={`fact ${fact.highlight ? 'is-highlight' : ''}`}
+                            key={fact.label}
+                        >
+                            <dt className="label">{fact.label}</dt>
+                            <dd>{fact.value}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     )

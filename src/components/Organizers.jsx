@@ -1,171 +1,40 @@
-import { useState } from 'react'
-import ScrollReveal from './ScrollReveal'
+import { committee, organizers, patrons } from '../data/workshop.js'
+import Person from './Person.jsx'
+import Section from './Section.jsx'
 
-const OrganizerCard = ({
-    name,
-    role,
-    designation,
-    department,
-    institution,
-    image,
-    isLocal = false
-}) => {
-    const [imgError, setImgError] = useState(false)
-
-    const initials = name
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .substring(0, 2)
-
-    return (
-        <div className={isLocal ? 'organizer-card' : 'expert-card'}>
-            <div
-                className={
-                    isLocal ? 'organizer-image-wrapper' : 'expert-img-wrapper'
-                }
-            >
-                {!imgError ? (
-                    <img
-                        src={image}
-                        alt={name}
-                        className={isLocal ? 'organizer-img' : 'expert-img'}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => setImgError(true)}
-                    />
-                ) : (
-                    <div className="organizer-placeholder">{initials}</div>
-                )}
-            </div>
-            {isLocal && <div className="organizer-role">{role}</div>}
-            <h3 className={isLocal ? 'organizer-name' : 'expert-name'}>
-                {name}
-            </h3>
-            <p className={isLocal ? 'organizer-details' : 'expert-role'}>
-                {designation}
-                {department && <span className="dept-text">{department}</span>}
-                <br />
-                {institution}
-            </p>
-        </div>
-    )
-}
+const leadership = [...patrons, ...organizers]
 
 function Organizers() {
-    const patrons = [
-        {
-            name: 'Prof. Binod Kumar Kanaujia',
-            role: 'Patron',
-            designation: 'Director',
-            institution: 'Dr B R Ambedkar National Institute of Technology Jalandhar',
-            image: '/assets/images/patron_1.jpg'
-        },
-        {
-            name: 'Prof. Rohit Mehra',
-            role: 'Co-Patron',
-            designation: 'Dean (Research and Consultancy)',
-            institution: 'Dr B R Ambedkar National Institute of Technology Jalandhar',
-            image: '/assets/images/patron_3.jpg'
-        }
-    ]
-
-    const localOrganizers = [
-        {
-            name: 'Dr. Rajan Kumar',
-            role: 'Coordinator',
-            designation: 'Assistant Professor',
-            department: 'Department of Mechanical Engineering',
-            institution: 'NIT Jalandhar, Punjab',
-            image: '/assets/images/organizer_2.png'
-        },
-        {
-            name: 'Dr. Tangellapalli Srinivas',
-            role: 'Co-Coordinator',
-            designation: 'Professor',
-            department: 'Department of Mechanical Engineering',
-            institution: 'NIT Jalandhar, Punjab',
-            image: '/assets/images/organizer_1.jpg'
-        }
-    ]
-
-    const committeeMembers = [
-        'Prof. Joseph Anand Vaz',
-        'Prof. Subhash Chander',
-        'Prof. Raman Bedi',
-        'Prof. Pramod Kumar',
-        'Prof. Dinesh Kumar Shukla',
-        'Er. Ajay Trehan',
-        'Dr. R. S. Bharj',
-        'Dr. Rajeev Kukreja',
-        'Dr. S. K. Tiwari',
-        'Dr. Sarbjot Singh Sandhu',
-        'Dr. Dushyant Singh',
-        'Dr. Ashok Kumar Bagha',
-        'Dr. Dwesh K. Singh',
-        'Dr. Manoj Kumar',
-        'Dr. Nitin Sharma',
-        'Dr. Ranchan Chauhan',
-        'Dr. Sanjay',
-        'Dr. Satyender Singh',
-        'Dr. Saurabh Kango',
-        'Dr. Sumit Sharma',
-        'Dr. Harpreet Singh',
-        'Dr. Parnika Shrivastava',
-        'Dr. Ravi Kant Ravi'
-    ]
-
     return (
-        <section className="section organizers-section" id="organizers">
-            <div className="container">
-                {/* Patrons */}
-                <div className="patrons-container">
-                    <div className="patrons-title-badge">Patrons</div>
-                    <div className="patrons-grid">
-                        {patrons.map((patron, index) => (
-                            <ScrollReveal key={index} delay={index * 0.15}>
-                                <OrganizerCard {...patron} isLocal={true} />
-                            </ScrollReveal>
-                        ))}
-                    </div>
-                </div>
+        <Section
+            id="organizers"
+            number="03"
+            label="Organizers"
+            title={
+                <>
+                    Patrons &amp; <em>Organizers</em>
+                </>
+            }
+        >
+            <ul className="people">
+                {leadership.map((person, index) => (
+                    <Person
+                        key={person.name}
+                        person={person}
+                        delay={index * 0.06}
+                    />
+                ))}
+            </ul>
 
-                {/* Local Organizers */}
-                <div className="local-organizers-container">
-                    <div className="organizers-title-badge">Organizers</div>
-                    <div className="local-organizers-grid">
-                        {localOrganizers.map((org, index) => (
-                            <ScrollReveal key={index} delay={index * 0.15}>
-                                <OrganizerCard {...org} isLocal={true} />
-                            </ScrollReveal>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Organizing Committee */}
-                <div className="committee-container">
-                    <h3 className="committee-title">Organizing Committee</h3>
-                    <div className="committee-grid">
-                        {committeeMembers.map((member, index) => (
-                            <div key={index} className="committee-card">
-                                <div className="committee-icon">
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                    >
-                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                        <circle cx="12" cy="7" r="4" />
-                                    </svg>
-                                </div>
-                                <span className="committee-name">{member}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+            <div className="aside-row" data-reveal>
+                <h3 className="label">Organizing Committee</h3>
+                <ul className="committee">
+                    {committee.map((member) => (
+                        <li key={member}>{member}</li>
+                    ))}
+                </ul>
             </div>
-        </section>
+        </Section>
     )
 }
 

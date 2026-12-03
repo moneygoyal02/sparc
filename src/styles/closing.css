@@ -1,0 +1,198 @@
+/* The end of the page is set on ink: registration, then the footer. */
+
+.on-night {
+    background: var(--night);
+    color: var(--on-night-soft);
+}
+
+.on-night h2,
+.on-night h3,
+.on-night h4,
+.on-night strong {
+    color: var(--on-night);
+}
+
+.on-night .label {
+    color: var(--on-night-muted);
+}
+
+.on-night .section-number {
+    color: var(--accent-on-night);
+}
+
+.on-night ::selection {
+    background: var(--on-night);
+    color: var(--night);
+}
+
+/* ── Registration ─────────────────────────────────────── */
+
+.section.on-night {
+    padding-top: var(--section-space);
+}
+
+.section.on-night .section-layout {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.registration {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3rem clamp(2rem, 6vw, 5rem);
+}
+
+.registration-capacity {
+    max-width: 26rem;
+    font-size: var(--size-lead);
+    line-height: 1.55;
+}
+
+.deadline-label {
+    margin-top: 2.5rem;
+}
+
+.deadline-date {
+    margin-top: 0.4rem;
+    color: var(--on-night);
+    font-size: clamp(2.2rem, 4vw, 3.25rem);
+}
+
+.button-accent {
+    margin-top: 2rem;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.button-accent:hover {
+    background: var(--on-night);
+    color: var(--night);
+}
+
+.fee-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    margin: 1.1rem 0 2.75rem;
+}
+
+.fee-group h4 {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--night-line);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+}
+
+.fee {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--night-line);
+    font-size: 0.97rem;
+}
+
+.fee dd {
+    color: var(--on-night);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.accommodation {
+    max-width: 32rem;
+    margin-top: 0.8rem;
+}
+
+/* ── Footer ───────────────────────────────────────────── */
+
+.site-footer {
+    padding-bottom: 2.5rem;
+    color: var(--on-night-muted);
+    font-size: var(--size-small);
+    line-height: 1.6;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 3rem;
+    border-top: 1px solid var(--night-line);
+}
+
+.footer-brand {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    max-width: 21rem;
+}
+
+.footer-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--on-night);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+}
+
+/* The emblem is drawn for light paper, so it keeps a light disc. */
+.footer-brand-name img {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.15rem;
+    border-radius: 50%;
+    background: var(--on-night);
+    object-fit: contain;
+}
+
+.footer-column .label {
+    margin-bottom: 0.85rem;
+}
+
+.site-footer a {
+    color: var(--on-night-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--night-line);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.25s var(--ease);
+}
+
+.site-footer a:hover {
+    text-decoration-color: var(--accent);
+}
+
+.footer-credit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--night-line);
+}
+
+/* ── Smaller screens ──────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .registration {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .fee-groups,
+    .footer-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,37 @@
+/**
+ * The frame every section shares: a rule, a numbered label in the margin,
+ * then the title, an optional lead, and the content.
+ */
+function Section({ id, number, label, title, lead, tone, children }) {
+    return (
+        <section
+            id={id}
+            className={`section ${tone === 'night' ? 'on-night' : ''}`}
+            aria-labelledby={`${id}-title`}
+        >
+            <div className="container">
+                <div className="section-layout">
+                    <p className="label section-label">
+                        <span className="section-number">{number}</span>
+                        {label}
+                    </p>
+
+                    <div className="section-body">
+                        <header className="section-head" data-reveal>
+                            <h2
+                                className="display section-title"
+                                id={`${id}-title`}
+                            >
+                                {title}
+                            </h2>
+                            {lead && <p className="section-lead">{lead}</p>}
+                        </header>
+                        {children}
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default Section
