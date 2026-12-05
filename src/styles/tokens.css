@@ -10,7 +10,6 @@
     /* ── Colour ─────────────────────────────────────────── */
     --paper: #f4f2ec; /* the page */
     --paper-deep: #eae7de; /* quiet panels, image placeholders */
-    --surface: #fbfaf7; /* raised panels */
     --ink: #15171a; /* headings, primary buttons */
     --ink-soft: #3a3d42; /* body text */
     --ink-muted: #696c70; /* secondary text */
@@ -70,7 +69,6 @@
 [data-theme='cobalt'] {
     --paper: #f3f4f6;
     --paper-deep: #e7e9ee;
-    --surface: #fbfbfc;
     --ink: #10141d;
     --ink-soft: #363b47;
     --ink-muted: #666b76;
@@ -96,7 +94,6 @@
 [data-theme='evergreen'] {
     --paper: #f3f3ee;
     --paper-deep: #e7e8df;
-    --surface: #fafaf6;
     --ink: #111613;
     --ink-soft: #363d38;
     --ink-muted: #656c66;

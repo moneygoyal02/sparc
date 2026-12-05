@@ -229,27 +229,45 @@
     color: var(--ink-soft);
 }
 
+/* The pack stands on the page itself, with no panel around it. */
 .topic-figure {
     position: sticky;
     top: calc(var(--header-height) + 1.5rem);
-    aspect-ratio: 1 / 1.04;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-medium);
-    background: var(--surface);
 }
 
+/* Its drawing fades out towards the edges, so the soft shadow under the
+   pack melts into the page instead of ending in a line. (In a mask, black
+   is the part that shows.) */
+.topic-figure .cell-scene-frame {
+    position: relative;
+    aspect-ratio: 1 / 1.04;
+    -webkit-mask-image: radial-gradient(closest-side, black 82%, transparent);
+    mask-image: radial-gradient(closest-side, black 82%, transparent);
+}
+
+.topic-figure .pack-drawing {
+    width: auto;
+    height: 78%;
+}
+
+/* The caption hangs under the pack, in the empty foot of the drawing
+   (the margin is a share of the figure's width, so it keeps clear of the
+   pack at any size). It has room for two lines, so the figure is the same
+   height for every topic. */
 .topic-figure-caption {
-    position: absolute;
-    inset: auto 0 0;
+    position: relative;
     display: grid;
+    justify-items: center;
+    align-content: start;
     gap: 0.3rem;
-    min-height: 5.2rem;
-    padding: 0 1.25rem 1.15rem;
-    align-content: end;
+    min-height: 4rem;
+    margin-top: -9%;
+    padding-inline: 0.5rem;
     color: var(--ink-soft);
     font-size: var(--size-small);
     line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
     pointer-events: none;
 }
 
@@ -441,21 +459,26 @@
         columns: 2;
     }
 
-    /* The pack stays in view above the list while the topics scroll past. */
+    /* The pack stays in view above the list while the topics scroll past,
+       so here it has the page behind it and a rule beneath it. */
     .topic-figure {
         order: -1;
         top: var(--header-height);
         z-index: 2;
+        margin-inline: calc(-1 * var(--gutter));
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+    }
+
+    .topic-figure .cell-scene-frame {
         height: min(64vw, 17rem);
         aspect-ratio: auto;
-        margin-inline: calc(-1 * var(--gutter));
-        border-width: 0 0 1px;
-        border-radius: 0;
     }
 
     .topic-figure-caption {
-        min-height: 0;
-        padding: 0 var(--gutter) 0.8rem;
+        min-height: 4.5rem;
+        margin-top: calc(-1 * min(5.75vw, 1.5rem));
+        padding: 0 var(--gutter) 0.75rem;
         font-size: 0.82rem;
     }
 }

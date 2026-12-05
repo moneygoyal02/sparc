@@ -100,6 +100,13 @@
     display: none;
 }
 
+/* Just above the small-screen layout the links leave no room for the date. */
+@media (min-width: 901px) and (max-width: 980px) {
+    .brand-date {
+        display: none;
+    }
+}
+
 /* ── Small screens: the links fold into a panel ───────── */
 
 @media (max-width: 900px) {
