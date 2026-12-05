@@ -1,14 +1,16 @@
 /**
  * The frame every section shares: a rule, a numbered label in the margin,
- * then the title, an optional lead, and the content.
+ * then the title, an optional lead, and the content. A `backdrop` is drawn
+ * behind all of it.
  */
-function Section({ id, number, label, title, lead, tone, children }) {
+function Section({ id, number, label, title, lead, tone, backdrop, children }) {
     return (
         <section
             id={id}
             className={`section ${tone === 'night' ? 'on-night' : ''}`}
             aria-labelledby={`${id}-title`}
         >
+            {backdrop}
             <div className="container">
                 <div className="section-layout">
                     <p className="label section-label">

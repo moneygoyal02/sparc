@@ -70,34 +70,9 @@
 }
 
 /* The canvas reaches past its column so the pack's shadow is never cut. */
-.cell-scene {
+.hero-visual .cell-scene {
     position: absolute;
     inset: 0 -16% 0 -8%;
-}
-
-.cell-scene-frame {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-}
-
-.cell-scene canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: grab;
-    touch-action: pan-y;
-    transition: opacity 1.2s var(--ease);
-}
-
-.cell-scene canvas:active {
-    cursor: grabbing;
-}
-
-.cell-scene.is-ready canvas {
-    opacity: 1;
 }
 
 .cell-scene-hint {
@@ -134,29 +109,6 @@
     .cell-scene-hint {
         display: none;
     }
-}
-
-/* The flat drawing shown without WebGL */
-.pack-drawing {
-    width: min(72%, 24rem);
-}
-
-.pack-drawing-cell {
-    fill: var(--scene-cell);
-    stroke: var(--line);
-    stroke-width: 0.03;
-}
-
-.pack-drawing-cell.is-ring-0 {
-    fill: color-mix(in srgb, var(--scene-hot) 88%, var(--scene-cell));
-}
-
-.pack-drawing-cell.is-ring-1 {
-    fill: color-mix(in srgb, var(--scene-hot) 30%, var(--scene-cell));
-}
-
-.pack-drawing-cap {
-    fill: var(--scene-cap);
 }
 
 /* ── Key facts ────────────────────────────────────────── */
@@ -210,7 +162,7 @@
         min-height: 0;
     }
 
-    .cell-scene {
+    .hero-visual .cell-scene {
         inset: 0 calc(-1 * var(--gutter));
     }
 

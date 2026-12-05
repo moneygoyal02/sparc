@@ -1,5 +1,6 @@
 import { registration, workshop } from '../data/workshop.js'
 import Arrow from './Arrow.jsx'
+import Embers from './Embers.jsx'
 import Section from './Section.jsx'
 
 function Registration() {
@@ -11,6 +12,7 @@ function Registration() {
             number="06"
             label="Registration"
             tone="night"
+            backdrop={<Embers />}
             title={
                 <>
                     Registration &amp; <em>Accommodation</em>

@@ -43,7 +43,17 @@ function Hero() {
                 </div>
 
                 <div className="hero-visual">
-                    <CellScene />
+                    <CellScene view="hero" pullsApartOnScroll>
+                        <figcaption className="label cell-scene-hint">
+                            <span className="hint-for-mouse">
+                                Point to warm a cell · click to set off a
+                                runaway
+                            </span>
+                            <span className="hint-for-touch">
+                                Tap a cell to set off a thermal runaway
+                            </span>
+                        </figcaption>
+                    </CellScene>
                 </div>
             </div>
 

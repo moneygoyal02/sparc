@@ -28,7 +28,13 @@
 /* ── Registration ─────────────────────────────────────── */
 
 .section.on-night {
+    position: relative;
     padding-top: var(--section-space);
+}
+
+/* Above the embers drifting behind it */
+.section.on-night > .container {
+    position: relative;
 }
 
 .section.on-night .section-layout {

@@ -1,0 +1,71 @@
+/* The three.js drawings: the cell pack, wherever it appears, and the embers. */
+
+.cell-scene {
+    position: relative;
+}
+
+.cell-scene-frame {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+/* Fades in once three.js has drawn its first frame */
+.cell-scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 1.2s var(--ease);
+}
+
+.cell-scene canvas:active {
+    cursor: grabbing;
+}
+
+.cell-scene.is-ready canvas {
+    opacity: 1;
+}
+
+/* A still picture cannot be turned. */
+@media (prefers-reduced-motion: reduce) {
+    .cell-scene canvas,
+    .cell-scene canvas:active {
+        cursor: default;
+    }
+}
+
+/* The flat drawing shown without WebGL */
+.pack-drawing {
+    width: min(72%, 24rem);
+}
+
+.pack-drawing-cell {
+    fill: var(--scene-cell);
+    stroke: var(--line);
+    stroke-width: 0.03;
+}
+
+.pack-drawing-cell.is-ring-0 {
+    fill: color-mix(in srgb, var(--scene-hot) 88%, var(--scene-cell));
+}
+
+.pack-drawing-cell.is-ring-1 {
+    fill: color-mix(in srgb, var(--scene-hot) 30%, var(--scene-cell));
+}
+
+.pack-drawing-cap {
+    fill: var(--scene-cap);
+}
+
+/* A backdrop behind a whole section; the content sits above it. */
+.embers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}

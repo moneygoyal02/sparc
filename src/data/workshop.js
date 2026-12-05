@@ -99,30 +99,51 @@ export const about = {
 
 // ── Workshop contents ───────────────────────────────────────────────────────
 
+/**
+ * Each topic is illustrated by a view of the 3D cell pack: `view` names one
+ * from src/three/views.js and `picture` says what it shows.
+ */
 export const topics = [
     {
         title: 'Fundamentals & Heat Generation',
-        text: 'Cell architectures, Joule/reaction heat generation, and thermal runaway kinetics.'
+        text: 'Cell architectures, Joule/reaction heat generation, and thermal runaway kinetics.',
+        view: 'runaway',
+        picture: 'One cell overheats and the failure runs through the pack.'
     },
     {
         title: 'Multi-Physics Modelling',
-        text: 'Coupled electrochemical-thermal simulations, 3D CFD thermal mapping, and FEA stress/swelling analysis.'
+        text: 'Coupled electrochemical-thermal simulations, 3D CFD thermal mapping, and FEA stress/swelling analysis.',
+        view: 'modelling',
+        picture:
+            'The pack as a meshed model, with a temperature field moving across it.'
     },
     {
         title: 'Thermal Management Systems',
-        text: 'Liquid cold plates, nano-enhanced phase change materials (PCMs), and hybrid cooling systems.'
+        text: 'Liquid cold plates, nano-enhanced phase change materials (PCMs), and hybrid cooling systems.',
+        view: 'cooling',
+        picture:
+            'A cold plate under the cells draws the heat out, from the base up.'
     },
     {
         title: 'Packaging & Design Optimization',
-        text: 'Cell layout, tab/busbar configuration, mechanical integrity, and multi-objective optimization.'
+        text: 'Cell layout, tab/busbar configuration, mechanical integrity, and multi-objective optimization.',
+        view: 'spacing',
+        picture:
+            'Packed tight, the middle runs warm; spaced apart, the pack stays cool.'
     },
     {
         title: 'Experimental Characterization & Validation',
-        text: 'Real-time thermography, embedded strain/pressure sensing, abuse testing, and model calibration.'
+        text: 'Real-time thermography, embedded strain/pressure sensing, abuse testing, and model calibration.',
+        view: 'thermography',
+        picture:
+            'A scan passes over the pack and maps the temperature of each cell.'
     },
     {
         title: 'Smart Monitoring & Emerging Trends',
-        text: 'BMS fault detection algorithms, AI-driven health monitoring, and next-generation battery materials.'
+        text: 'BMS fault detection algorithms, AI-driven health monitoring, and next-generation battery materials.',
+        view: 'monitoring',
+        picture:
+            'Each cell is checked in turn, and the one with a fault is flagged.'
     }
 ]
 

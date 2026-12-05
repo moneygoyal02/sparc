@@ -4,7 +4,7 @@ Website for the SPARC sponsored 2-day workshop _Advanced Battery Technologies
 for Next-Generation Energy Storage: Modelling, Design, and Thermal Management_
 (December 18–19, 2026).
 
-Built with React and Vite. The 3D cell pack in the hero is plain three.js.
+Built with React and Vite. The 3D is plain three.js.
 
 ## Run
 
@@ -25,6 +25,9 @@ Edit it and the layout follows; no component needs to change.
 - **People** – each photo is written as `photo(file, x, y, zoom)`. `x` and `y`
   say where the face is in the picture, in percent, and `zoom` enlarges a face
   that is small in its photo. Put the image in `public/assets/images/`.
+- **Topics** – each topic names the 3D picture shown beside it (`view`) and
+  the line written under that picture (`picture`). The views are listed under
+  [The 3D](#the-3d).
 - **Registration link** – `workshop.registrationUrl`.
 
 ## Design
@@ -37,6 +40,7 @@ The look is deliberately plain: paper, ink, hairlines and one accent colour.
 | `src/styles/fonts.css`    | The typefaces, served from `public/assets/fonts/`      |
 | `src/styles/base.css`     | Reset, type, and the shared label, button and portrait |
 | `src/styles/header.css`   | The top bar and its menu on small screens              |
+| `src/styles/scene.css`    | The frame the 3D is drawn in, and the flat drawing     |
 | `src/styles/hero.css`     | The opening screen                                     |
 | `src/styles/sections.css` | The section frame and each section's layout            |
 | `src/styles/closing.css`  | Registration and footer, which are set on ink          |
@@ -53,27 +57,59 @@ and list it in `src/App.jsx` and in `links` in `src/components/Header.jsx`.
 Typefaces: Instrument Serif for titles, Geist for text, Geist Mono for small
 labels. All three are open fonts (SIL Open Font License).
 
-## The 3D cell pack
+## The 3D
 
-A hexagonal pack of nineteen cylindrical cells, built from code (there are no
-model files). It turns slowly; a cell warms up, its heat spreads to the cells
-it touches and fades. Pointing at a cell warms it, and dragging turns the pack.
+three.js is used in three places. Everything is built from code; there are no
+model files.
 
-| File                           | What it holds                                |
-| ------------------------------ | -------------------------------------------- |
-| `src/three/layout.js`          | Cell size and the hexagonal arrangement      |
-| `src/three/heat.js`            | The heat model: spreading and cooling        |
-| `src/three/cellCluster.js`     | The three.js scene, lighting and interaction |
-| `src/components/CellScene.jsx` | Loads the scene and provides the fallbacks   |
+**Hero** – a hexagonal pack of nineteen cylindrical cells that turns slowly.
+A cell warms up, its heat spreads to the cells it touches and fades.
 
-The heat is an illustration, not simulation or measurement data.
+- Pointing at a cell warms it.
+- Clicking or tapping a cell sets off a thermal runaway through the pack.
+- Dragging turns the pack.
+- Scrolling down the page pulls the cells apart.
 
-three.js is loaded only when the hero mounts, in its own file, so the page
-itself stays small. On limited devices:
+**Topics** – the same pack illustrates whichever topic is chosen, by pointing
+at it, tapping it or reaching it with the keyboard. Left alone, the pictures
+move through the topics by themselves. Each topic in `src/data/workshop.js`
+names its view:
 
-- **No WebGL** – a flat drawing of the pack is shown instead.
-- **Reduced motion** – the pack is drawn once, as a still picture.
-- **Off screen** – the animation pauses.
+| View           | What the pack does                                         |
+| -------------- | ---------------------------------------------------------- |
+| `runaway`      | One cell overheats and the failure runs through the pack   |
+| `modelling`    | Mesh lines over the cells, and a moving temperature field  |
+| `cooling`      | The warm pack is cooled from the base of the cells upwards |
+| `spacing`      | Packed tight it runs warm; spaced apart it stays cool      |
+| `thermography` | A scan crosses the pack and maps each cell's temperature   |
+| `monitoring`   | The cells are checked in turn; a faulty one is flagged     |
+
+**Registration** – embers drift upwards behind the text.
+
+| File                           | What it holds                                         |
+| ------------------------------ | ----------------------------------------------------- |
+| `src/three/layout.js`          | Cell size and the hexagonal arrangement               |
+| `src/three/heat.js`            | The heat model: spreading, cooling and runaway        |
+| `src/three/pack.js`            | The pack as a scene: shapes, materials, light, camera |
+| `src/three/views.js`           | What the pack does in the hero and for each topic     |
+| `src/three/cellCluster.js`     | Runs the pack on a canvas: frame loop and pointer     |
+| `src/three/embers.js`          | The embers                                            |
+| `src/components/CellScene.jsx` | Loads the pack and provides the fallbacks             |
+| `src/components/Embers.jsx`    | Loads the embers                                      |
+
+To add a view, write it in `views.js`, add it to `VIEWS` at the end of that
+file, and name it in a topic.
+
+The pictures are illustrations, not simulation or measurement data.
+
+three.js is loaded in its own file, after the page, and the topic pictures and
+the embers start only when their sections come near. On limited devices:
+
+- **No WebGL** – flat drawings of the pack are shown instead, and the embers
+  are left out.
+- **Reduced motion** – each picture is drawn once, as a still, and the topics
+  change only when chosen.
+- **Off screen** – the animations pause.
 
 ## Earlier design
 

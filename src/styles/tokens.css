@@ -35,6 +35,7 @@
     --scene-tray: #dedad0;
     --scene-warm: #f3b98f;
     --scene-hot: #e4532b;
+    --scene-line: var(--ink);
     --scene-shadow: #2a2620;
 
     /* ── Type ───────────────────────────────────────────── */
