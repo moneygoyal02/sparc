@@ -171,13 +171,32 @@
     text-decoration-color: var(--accent);
 }
 
+/* Who built the site on the left, where to find them on the right */
 .footer-credit {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 0.75rem;
+    justify-content: space-between;
+    gap: 0.75rem 2.5rem;
     margin-top: 3rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--night-line);
+}
+
+.footer-credit p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+}
+
+.footer-credit strong {
+    color: var(--on-night-soft);
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.5rem;
 }
 
 /* ── Smaller screens ──────────────────────────────────── */

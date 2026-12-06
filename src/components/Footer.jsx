@@ -59,17 +59,26 @@ function Footer() {
                     ))}
                 </div>
 
-                <p className="footer-credit">
-                    Developed by{' '}
-                    <a
-                        href={credit.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {credit.name}
-                    </a>
-                    <span>{credit.detail}</span>
-                </p>
+                <div className="footer-credit">
+                    <p>
+                        Developed by <strong>{credit.name}</strong>
+                        <span>{credit.detail}</span>
+                    </p>
+                    <ul className="footer-links">
+                        {credit.links.map((link) => (
+                            <li key={link.label}>
+                                <a
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${credit.name} on ${link.label}`}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </footer>
     )

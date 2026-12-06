@@ -403,8 +403,13 @@ export const investigators = [
     }
 ]
 
+/** Who built the site, and where to find them. */
 export const credit = {
     name: 'Money Goyal',
-    url: 'https://www.linkedin.com/in/money-goyal',
-    detail: 'B.Tech Final-Year, Mechanical Engineering, NIT Jalandhar'
+    detail: 'B.Tech Final-Year, Mechanical Engineering, NIT Jalandhar',
+    links: [
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/moneygoyal/' },
+        { label: 'Instagram', url: 'https://www.instagram.com/_moneygoyal/' },
+        { label: 'GitHub', url: 'https://github.com/moneygoyal02' }
+    ]
 }
