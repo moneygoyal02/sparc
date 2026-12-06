@@ -61,6 +61,11 @@ and list it in `src/App.jsx` and in `links` in `src/components/Header.jsx`.
 Typefaces: Instrument Serif for titles, Geist for text, Geist Mono for small
 labels. All three are open fonts (SIL Open Font License).
 
+Text on the page cannot be selected, and so cannot be copied, apart from the
+contact details in the footer. `user-select: none` on `body` in
+`src/styles/base.css` does this; `.footer-column` in `src/styles/closing.css`
+is the exception.
+
 ## The 3D
 
 three.js is used in four places: the three below, and

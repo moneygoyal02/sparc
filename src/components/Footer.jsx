@@ -71,7 +71,10 @@ function Footer() {
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    aria-label={`${credit.name} on ${link.label}`}
+                                    aria-label={
+                                        link.spoken ??
+                                        `${credit.name} on ${link.label}`
+                                    }
                                 >
                                     {link.label}
                                 </a>

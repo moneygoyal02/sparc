@@ -155,6 +155,13 @@
     object-fit: contain;
 }
 
+/* Addresses and phone numbers are there to be copied, so these columns
+   are the one part of the page that can be selected. */
+.footer-column {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 .footer-column .label {
     margin-bottom: 0.85rem;
 }
@@ -193,10 +200,11 @@
     font-weight: 500;
 }
 
+/* Closer together on a narrow phone, so that they stay on one line */
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 1.5rem;
+    gap: 0.2rem clamp(0.9rem, 3.2vw, 1.5rem);
 }
 
 /* ── Smaller screens ──────────────────────────────────── */
@@ -219,5 +227,15 @@
     .fee-groups,
     .footer-columns {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 350px) {
+    /* The four links no longer fit in a line: two and two. */
+    .footer-links {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        column-gap: 1.5rem;
     }
 }

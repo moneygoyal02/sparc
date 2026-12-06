@@ -403,11 +403,19 @@ export const investigators = [
     }
 ]
 
-/** Who built the site, and where to find them. */
+/**
+ * Who built the site, and where to find them. A link is read out as
+ * "Money Goyal on LinkedIn"; `spoken` says what to read out instead.
+ */
 export const credit = {
     name: 'Money Goyal',
     detail: 'B.Tech Final-Year, Mechanical Engineering, NIT Jalandhar',
     links: [
+        {
+            label: 'moneygoyal.in',
+            url: 'https://www.moneygoyal.in/',
+            spoken: 'Money Goyal’s website, moneygoyal.in'
+        },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/moneygoyal/' },
         { label: 'Instagram', url: 'https://www.instagram.com/_moneygoyal/' },
         { label: 'GitHub', url: 'https://github.com/moneygoyal02' }

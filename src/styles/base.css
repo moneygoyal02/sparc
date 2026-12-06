@@ -25,6 +25,10 @@ body {
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* The page is not for copying from: nothing on it can be selected,
+       apart from the contact details in the footer (see closing.css). */
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /* Nothing may make the page wider than the screen. */
