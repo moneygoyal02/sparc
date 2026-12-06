@@ -79,8 +79,8 @@
 
 .partners-row {
     display: grid;
-    grid-template-columns: 1fr 1.3fr 1fr;
-    gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3rem;
     padding-top: 1.4rem;
     border-top: 1px solid var(--line);
 }
@@ -98,17 +98,7 @@
     flex-wrap: wrap;
 }
 
-/* Logo files carry empty margins; the ratio crops each to its artwork. */
-.partner-logo {
-    width: auto;
-    object-fit: cover;
-}
-
-.partner-logo.is-tall {
-    height: 2.9rem;
-}
-
-.partner-logo.is-wide {
+.partner-logos .logo {
     height: 1.75rem;
 }
 

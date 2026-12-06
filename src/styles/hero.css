@@ -1,4 +1,4 @@
-/* The opening screen: title, the 3D cell pack, and the key facts. */
+/* The opening screen: supporters, title, the 3D cell pack, and the key facts. */
 
 /* Sized so the institutions' row below it still shows on the first screen. */
 .hero {
@@ -8,25 +8,28 @@
     padding-top: var(--header-height);
 }
 
+/* One line across the top carries the kicker and, at its far end, the
+   supporters; under it the copy stands beside the 3D pack, which reaches up
+   behind that line. */
 .hero-layout {
     flex: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        'kicker supporters'
+        'copy visual';
     align-items: center;
-    gap: clamp(1.5rem, 4vw, 4rem);
+    gap: clamp(1.1rem, 2.6vh, 1.75rem) clamp(1.5rem, 4vw, 4rem);
     padding-block: clamp(1.5rem, 4vh, 3.5rem);
 }
 
-.hero-copy {
-    position: relative;
-    z-index: 1;
-}
-
 .hero-kicker {
+    grid-area: kicker;
+    align-self: end;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    margin-bottom: clamp(1.25rem, 3vh, 2rem);
 }
 
 .hero-kicker::before {
@@ -35,6 +38,12 @@
     height: 0.45rem;
     border-radius: 50%;
     background: var(--accent);
+}
+
+.hero-copy {
+    grid-area: copy;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-title {
@@ -61,9 +70,49 @@
     margin-top: clamp(1.75rem, 4vh, 2.5rem);
 }
 
+/* ── Supporters ───────────────────────────────────────── */
+
+/* The ministry and the scheme behind the workshop. They stand over the top
+   of the pack's canvas, and let the pointer through to it. */
+.hero-supporters {
+    grid-area: supporters;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    align-self: end;
+    justify-self: end;
+    gap: 1.25rem;
+    /* Never squeezed: where the column is narrow it reaches into the gap. */
+    width: max-content;
+    pointer-events: none;
+}
+
+.hero-supporters .label {
+    white-space: nowrap;
+}
+
+.hero-supporters ul {
+    display: flex;
+    align-items: center;
+}
+
+.hero-supporters li + li {
+    margin-left: 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+}
+
+.hero-supporters .logo {
+    height: clamp(3rem, 6.4vh, 3.6rem);
+    max-width: none;
+}
+
 /* ── The 3D cell pack ─────────────────────────────────── */
 
 .hero-visual {
+    grid-column: 2;
+    grid-row: 1 / -1;
     position: relative;
     align-self: stretch;
     min-height: 20rem;
@@ -73,6 +122,12 @@
 .hero-visual .cell-scene {
     position: absolute;
     inset: 0 -16% 0 -8%;
+}
+
+/* The flat drawing shown without WebGL keeps clear of the line above it. */
+.hero-visual .pack-drawing {
+    width: auto;
+    height: min(70%, 24rem);
 }
 
 .cell-scene-hint {
@@ -153,11 +208,35 @@
 
     .hero-layout {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            'kicker'
+            'copy'
+            'supporters'
+            'visual';
         gap: 0;
         padding-bottom: 0;
     }
 
+    .hero-kicker {
+        margin-bottom: clamp(1.25rem, 3vh, 2rem);
+    }
+
+    /* Under the buttons, with their label above them */
+    .hero-supporters {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-self: start;
+        gap: 0.9rem;
+        margin-top: clamp(2rem, 5vh, 2.75rem);
+    }
+
+    .hero-supporters .logo {
+        height: min(3.25rem, 13vw);
+    }
+
     .hero-visual {
+        grid-area: visual;
         height: min(92vw, 26rem);
         min-height: 0;
     }

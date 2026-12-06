@@ -1,7 +1,8 @@
 import { Fragment } from 'react'
-import { facts, workshop } from '../data/workshop.js'
+import { facts, supporters, workshop } from '../data/workshop.js'
 import Arrow from './Arrow.jsx'
 import CellScene from './CellScene.jsx'
+import Logo from './Logo.jsx'
 
 /** Keeps a hyphenated word such as “Next-Generation” on one line. */
 function withWholeWords(text) {
@@ -17,9 +18,9 @@ function Hero() {
     return (
         <section className="hero" id="home">
             <div className="container hero-layout">
-                <div className="hero-copy">
-                    <p className="label hero-kicker">{workshop.kicker}</p>
+                <p className="label hero-kicker">{workshop.kicker}</p>
 
+                <div className="hero-copy">
                     <h1>
                         <span className="display hero-title">
                             {workshop.titleStart}{' '}
@@ -40,6 +41,19 @@ function Hero() {
                             Explore the topics
                         </a>
                     </div>
+                </div>
+
+                <div className="hero-supporters">
+                    <p className="label" id="hero-supporters-label">
+                        Supported by
+                    </p>
+                    <ul aria-labelledby="hero-supporters-label">
+                        {supporters.map((supporter) => (
+                            <li key={supporter.name}>
+                                <Logo {...supporter} loading="eager" />
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
                 <div className="hero-visual">
