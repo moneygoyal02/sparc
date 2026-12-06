@@ -8,7 +8,7 @@ function Organizers() {
     return (
         <Section
             id="organizers"
-            number="03"
+            number="04"
             label="Organizers"
             title={
                 <>

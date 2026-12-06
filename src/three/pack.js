@@ -33,13 +33,13 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { createHeatField, createRunaway } from './heat.js'
 import { CELL, hexagonalPack } from './layout.js'
 
-const TRAY_THICKNESS = 0.2
+export const TRAY_THICKNESS = 0.2
 /** Centre of the pack to the centre of a corner cell */
-const PACK_REACH = 2 * CELL.pitch
+export const PACK_REACH = 2 * CELL.pitch
 /** Half the depth of the pack, measured across its rows of cells */
 const PACK_HALF_DEPTH = (PACK_REACH * Math.sqrt(3)) / 2 + CELL.radius
 /** The tray's margin around the outermost cells */
-const TRAY_ROUNDING = CELL.radius + 0.24
+export const TRAY_ROUNDING = CELL.radius + 0.24
 /** How much wider the pack becomes when fully spread */
 const SPREAD_GROWTH = 0.42
 /** How high each ring of cells rises when the pack is pulled apart */
@@ -87,7 +87,7 @@ function roundedCorner(
 }
 
 /** The wrapped body of a cell: rounded base, crimp groove, rounded shoulder. */
-function createWrapGeometry() {
+export function createWrapGeometry() {
     const { radius, height } = CELL
     const profile = [
         new Vector2(0, 0),
@@ -103,7 +103,7 @@ function createWrapGeometry() {
 }
 
 /** The metal top of a cell with its raised terminal. */
-function createCapGeometry() {
+export function createCapGeometry() {
     const top = CELL.height - 0.012
     const profile = [
         new Vector2(0.325, top),
@@ -127,7 +127,7 @@ function createMeshLinesGeometry() {
 }
 
 /** A flat tray under the pack: a hexagon with rounded corners. */
-function createTrayGeometry() {
+export function createTrayGeometry() {
     const outline = new Shape()
     for (let corner = 0; corner < 6; corner++) {
         const angle = (corner * Math.PI) / 3

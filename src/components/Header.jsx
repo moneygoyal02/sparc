@@ -6,6 +6,7 @@ import Arrow from './Arrow.jsx'
 const links = [
     { id: 'about', label: 'About' },
     { id: 'details', label: 'Topics' },
+    { id: 'lab', label: 'Lab' },
     { id: 'organizers', label: 'Organizers' },
     { id: 'speakers', label: 'Speakers' },
     { id: 'program', label: 'Programme' }

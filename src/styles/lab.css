@@ -1,0 +1,717 @@
+/* The thermal lab: a live model of the pack, set on ink. */
+
+/* A section on paper that follows one on ink needs room of its own at the
+   top, and no rule: the change of ground already divides them. */
+.section.on-night + .section:not(.on-night) {
+    padding-top: var(--section-space);
+}
+
+.section.on-night + .section:not(.on-night) .section-layout {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* ── Ready-made experiments ───────────────────────────── */
+
+.lab-scenarios {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+}
+
+.lab-scenario-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.lab-scenario {
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius-pill);
+    color: var(--on-night);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+        background-color 0.25s var(--ease),
+        border-color 0.25s var(--ease),
+        color 0.25s var(--ease);
+}
+
+.lab-scenario:hover {
+    border-color: var(--on-night);
+    background: var(--on-night);
+    color: var(--night);
+}
+
+/* ── The lab itself ───────────────────────────────────── */
+
+.lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* The pack, with a few figures laid over its corners */
+.lab-stage {
+    position: relative;
+    aspect-ratio: 1 / 0.8;
+    min-height: 24rem;
+}
+
+/* Its drawing fades out towards the edges, so that neither the glow of a
+   fire nor the pool of light under the pack ends in a line. (In a mask,
+   black is the part that shows.) */
+.lab-stage canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 1.2s var(--ease);
+    -webkit-mask-image: radial-gradient(closest-side, black 84%, transparent);
+    mask-image: radial-gradient(closest-side, black 84%, transparent);
+}
+
+.lab-stage canvas:active {
+    cursor: grabbing;
+}
+
+.lab-stage.is-ready canvas {
+    opacity: 1;
+}
+
+/* The flat drawing shown without WebGL */
+.lab-map {
+    position: absolute;
+    inset: 9% 0 12%;
+    width: 100%;
+    height: 79%;
+}
+
+.lab-map circle {
+    stroke: var(--night-line);
+    stroke-width: 0.03;
+    cursor: pointer;
+    transition: fill 0.2s linear;
+}
+
+.lab-clock,
+.lab-pointed,
+.lab-hint,
+.lab-legend {
+    position: absolute;
+    pointer-events: none;
+}
+
+.lab-clock,
+.lab-pointed {
+    top: 0;
+    display: grid;
+    gap: 0.15rem;
+    color: var(--on-night);
+    font-variant-numeric: tabular-nums;
+}
+
+.lab-clock {
+    left: 0;
+}
+
+.lab-pointed {
+    right: 0;
+    text-align: right;
+}
+
+.lab-clock span,
+.lab-pointed span {
+    color: var(--on-night-muted);
+}
+
+.lab-pointed span {
+    color: var(--accent-on-night);
+}
+
+.lab-hint {
+    right: 0;
+    bottom: 0;
+}
+
+.lab-legend {
+    bottom: 0;
+    left: 0;
+    width: min(13rem, 46%);
+}
+
+.lab-legend-scale {
+    height: 0.3rem;
+    border-radius: var(--radius-pill);
+}
+
+.lab-legend-marks {
+    position: relative;
+    height: 1.4rem;
+    margin-top: 0.4rem;
+    letter-spacing: 0.02em;
+}
+
+.lab-legend-marks span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.lab-legend-marks span:first-child {
+    transform: none;
+}
+
+/* The last mark, and the unit after it, end where the scale does. */
+.lab-legend-marks span:nth-last-child(2) {
+    transform: translateX(-100%);
+}
+
+.lab-legend-marks .lab-legend-unit {
+    left: 100%;
+    padding-left: 0.4rem;
+    transform: none;
+}
+
+/* ── Controls ─────────────────────────────────────────── */
+
+.lab-controls {
+    align-self: start;
+    display: grid;
+}
+
+.lab-control,
+.lab-switch {
+    padding: 1.05rem 0 1.15rem;
+    border: 0;
+    border-top: 1px solid var(--night-line);
+}
+
+.lab-control-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.lab-control output {
+    color: var(--on-night);
+    font-size: 1.05rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.012em;
+}
+
+.lab-control-note {
+    color: var(--on-night-muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+/* A slider: a hairline that fills as far as the knob */
+.lab-control input[type='range'] {
+    display: block;
+    width: 100%;
+    height: 1.9rem;
+    background: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.lab-control input[type='range']::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        var(--on-night) var(--filled),
+        var(--night-line) var(--filled)
+    );
+}
+
+.lab-control input[type='range']::-webkit-slider-thumb {
+    width: 1rem;
+    height: 1rem;
+    margin-top: calc(1px - 0.5rem);
+    border: 0;
+    border-radius: 50%;
+    background: var(--on-night);
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 0.2s var(--ease);
+}
+
+.lab-control input[type='range']::-moz-range-track {
+    height: 2px;
+    background: var(--night-line);
+}
+
+.lab-control input[type='range']::-moz-range-progress {
+    height: 2px;
+    background: var(--on-night);
+}
+
+.lab-control input[type='range']::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--on-night);
+}
+
+.lab-control input[type='range']:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
+}
+
+.lab-control input[type='range']:focus-visible {
+    outline: 0;
+}
+
+.lab-control input[type='range']:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.lab-control input[type='range']:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* A choice of one: three names in a row, the chosen one filled */
+.lab-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0.7rem 0 0.6rem;
+    padding: 3px;
+    border: 1px solid var(--night-line);
+    border-radius: var(--radius-pill);
+}
+
+.lab-choice {
+    position: relative;
+    cursor: pointer;
+}
+
+.lab-choice input,
+.lab-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lab-choice span {
+    display: block;
+    padding: 0.45rem 0.25rem;
+    border-radius: var(--radius-pill);
+    color: var(--on-night-soft);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+        background-color 0.25s var(--ease),
+        color 0.25s var(--ease);
+}
+
+.lab-choice:hover span {
+    color: var(--on-night);
+}
+
+.lab-choice input:checked + span {
+    background: var(--on-night);
+    color: var(--night);
+}
+
+.lab-choice input:focus-visible + span,
+.lab-switch input:focus-visible + .lab-switch-track {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* A switch, for the battery management system */
+.lab-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.lab-switch-track {
+    position: relative;
+    flex: none;
+    width: 2.6rem;
+    height: 1.5rem;
+    border: 1px solid var(--on-night-muted);
+    border-radius: var(--radius-pill);
+    transition:
+        background-color 0.25s var(--ease),
+        border-color 0.25s var(--ease);
+}
+
+.lab-switch-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(1.5rem - 8px);
+    height: calc(1.5rem - 8px);
+    border-radius: 50%;
+    background: var(--on-night-muted);
+    transition:
+        transform 0.25s var(--ease),
+        background-color 0.25s var(--ease);
+}
+
+.lab-switch input:checked + .lab-switch-track {
+    border-color: var(--on-night);
+    background: var(--on-night);
+}
+
+.lab-switch input:checked + .lab-switch-track::after {
+    background: var(--night);
+    transform: translateX(1.1rem);
+}
+
+.lab-switch-name {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.lab-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--night-line);
+}
+
+.lab-actions .button {
+    margin-top: 0;
+}
+
+.button-outline {
+    border: 1px solid var(--on-night-muted);
+    background: none;
+    color: var(--on-night);
+}
+
+.button-outline:hover {
+    border-color: var(--on-night);
+    background: var(--on-night);
+    color: var(--night);
+}
+
+.lab-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.lab-more button,
+.lab-notes summary {
+    color: var(--on-night-soft);
+    font-size: var(--size-small);
+    text-decoration: underline;
+    text-decoration-color: var(--night-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition:
+        color 0.25s var(--ease),
+        text-decoration-color 0.25s var(--ease);
+}
+
+.lab-more button:hover,
+.lab-notes summary:hover {
+    color: var(--on-night);
+    text-decoration-color: var(--accent);
+}
+
+/* ── What the pack is doing, in a sentence ────────────── */
+
+.lab-status {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.9rem;
+    /* Room for two lines, so the page does not jump as the news changes */
+    min-height: 2.5em;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    color: var(--on-night);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.008em;
+    line-height: 1.25;
+}
+
+.lab-status::before {
+    content: '';
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.4em;
+    border-radius: 50%;
+    background: var(--on-night-muted);
+    transition: background-color 0.3s var(--ease);
+}
+
+.lab-status.is-warn::before {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--accent-on-night);
+}
+
+.lab-status.is-alarm::before {
+    background: var(--accent-on-night);
+    animation: lab-alarm 1.1s ease-in-out infinite;
+}
+
+@keyframes lab-alarm {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ── Figures ──────────────────────────────────────────── */
+
+.lab-readings {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid var(--night-line);
+    border-bottom: 1px solid var(--night-line);
+}
+
+.lab-readings > div {
+    padding: 1.05rem 1rem 1.25rem 0;
+}
+
+.lab-readings > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--night-line);
+}
+
+.lab-readings dd {
+    margin-top: 0.3rem;
+    color: var(--on-night);
+    font-size: 1.3rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+}
+
+.lab-readings .is-over dd {
+    color: var(--accent-on-night);
+}
+
+/* ── Chart ────────────────────────────────────────────── */
+
+.lab-chart {
+    grid-column: 1 / -1;
+    margin-top: 1.5rem;
+}
+
+.lab-chart figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.lab-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.lab-key::before {
+    content: '';
+    width: 1.1rem;
+    border-top: 2px solid var(--accent-on-night);
+}
+
+.lab-key.is-cool::before {
+    border-top: 1px solid var(--on-night-soft);
+}
+
+.lab-key.is-limit::before {
+    border-top: 1px dashed var(--accent-on-night);
+    opacity: 0.7;
+}
+
+.lab-chart canvas {
+    display: block;
+    width: 100%;
+    height: 13rem;
+}
+
+/* ── How the model works ──────────────────────────────── */
+
+.lab-notes {
+    grid-column: 1 / -1;
+    margin-top: 1.75rem;
+}
+
+.lab-notes summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.lab-notes summary::-webkit-details-marker {
+    display: none;
+}
+
+.lab-notes summary::before {
+    content: '+';
+    width: 0.7em;
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+.lab-notes[open] summary::before {
+    content: '−';
+}
+
+.lab-notes-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    margin-top: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--night-line);
+}
+
+.lab-notes .prose {
+    max-width: 38rem;
+}
+
+/* The heat balance: its left side, then a term to a line */
+.lab-equation {
+    max-width: 100%;
+    margin: 0.4rem 0;
+    overflow-x: auto;
+    color: var(--on-night);
+    font-size: clamp(0.85rem, 4.4vw, 1.05rem);
+    text-align: left;
+}
+
+.lab-equation mtd {
+    padding: 0.3rem 0;
+    text-align: left;
+}
+
+.lab-equation mtd:first-child {
+    padding-right: 0.3em;
+    text-align: right;
+}
+
+/* What its letters stand for */
+.lab-notes .prose .lab-equation-key {
+    color: var(--on-night-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.lab-equation-key math {
+    color: var(--on-night-soft);
+    font-size: 1.1em;
+}
+
+.lab-assumptions {
+    display: grid;
+    align-content: start;
+}
+
+.lab-assumptions > div {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--night-line);
+}
+
+.lab-assumptions > div:first-child {
+    padding-top: 0;
+}
+
+.lab-assumptions dd {
+    margin-top: 0.25rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+/* ── Smaller screens: one column ──────────────────────── */
+
+@media (max-width: 900px) {
+    .lab {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* From edge to edge: as tall as it is wide on a phone and, on a tablet,
+       no taller than leaves the controls in sight. */
+    .lab-stage {
+        aspect-ratio: auto;
+        height: min(102vw, 34rem);
+        min-height: 0;
+        margin-inline: calc(-1 * var(--gutter));
+        margin-bottom: 1.5rem;
+    }
+
+    .lab-clock,
+    .lab-legend {
+        left: var(--gutter);
+    }
+
+    .lab-pointed,
+    .lab-hint {
+        right: var(--gutter);
+    }
+
+    .lab-readings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-readings > div:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .lab-readings > div:nth-child(n + 3) {
+        border-top: 1px solid var(--night-line);
+    }
+
+    .lab-readings > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .lab-chart canvas {
+        height: 11rem;
+    }
+
+    .lab-notes-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    /* Beside the legend there is no room for the hint: it goes above it. */
+    .lab-hint {
+        right: auto;
+        bottom: 2.9rem;
+        left: var(--gutter);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-status.is-alarm::before {
+        animation: none;
+    }
+}

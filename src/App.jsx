@@ -7,6 +7,7 @@ import Partners from './components/Partners.jsx'
 import Programme from './components/Programme.jsx'
 import Registration from './components/Registration.jsx'
 import Speakers from './components/Speakers.jsx'
+import ThermalLab from './components/ThermalLab.jsx'
 import Topics from './components/Topics.jsx'
 import { useReveal } from './hooks/useReveal.js'
 
@@ -24,6 +25,7 @@ function App() {
                 <Partners />
                 <About />
                 <Topics />
+                <ThermalLab />
                 <Organizers />
                 <Speakers />
                 <Programme />

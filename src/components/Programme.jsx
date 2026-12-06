@@ -44,7 +44,7 @@ function Programme() {
     return (
         <Section
             id="program"
-            number="05"
+            number="06"
             label="Programme"
             title={
                 <>

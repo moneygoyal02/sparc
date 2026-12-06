@@ -37,6 +37,12 @@
     --scene-line: var(--ink);
     --scene-shadow: #2a2620;
 
+    /* The thermal lab draws the same pack on ink, far hotter. */
+    --scene-night-tray: #33363b;
+    --scene-glow: #ffa64d; /* a cell at about 400 °C */
+    --scene-white-hot: #fff0d2; /* a cell at about 800 °C */
+    --scene-char: #2b2927; /* a cell that has burnt out */
+
     /* ── Type ───────────────────────────────────────────── */
     --font-display:
         'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
@@ -89,6 +95,10 @@
     --scene-warm: #a9bbf4;
     --scene-hot: #2f55e6;
     --scene-shadow: #1c2233;
+    --scene-night-tray: #2c323e;
+    --scene-glow: #8fb0ff;
+    --scene-white-hot: #e9f0ff;
+    --scene-char: #262a33;
 }
 
 [data-theme='evergreen'] {
@@ -114,4 +124,8 @@
     --scene-warm: #a3d4bd;
     --scene-hot: #1b7d59;
     --scene-shadow: #1d241f;
+    --scene-night-tray: #2b332e;
+    --scene-glow: #6fd6a8;
+    --scene-white-hot: #e8fff3;
+    --scene-char: #252b27;
 }

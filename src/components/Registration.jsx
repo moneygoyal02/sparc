@@ -9,7 +9,7 @@ function Registration() {
     return (
         <Section
             id="registration"
-            number="06"
+            number="07"
             label="Registration"
             tone="night"
             backdrop={<Embers />}

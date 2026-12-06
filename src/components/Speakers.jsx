@@ -11,7 +11,7 @@ function Speakers() {
     return (
         <Section
             id="speakers"
-            number="04"
+            number="05"
             label="Speakers"
             title={
                 <>

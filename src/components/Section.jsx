@@ -1,9 +1,19 @@
 /**
  * The frame every section shares: a rule, a numbered label in the margin,
  * then the title, an optional lead, and the content. A `backdrop` is drawn
- * behind all of it.
+ * behind all of it; `wide` content follows it across the full width.
  */
-function Section({ id, number, label, title, lead, tone, backdrop, children }) {
+function Section({
+    id,
+    number,
+    label,
+    title,
+    lead,
+    tone,
+    backdrop,
+    wide,
+    children
+}) {
     return (
         <section
             id={id}
@@ -31,6 +41,7 @@ function Section({ id, number, label, title, lead, tone, backdrop, children }) {
                         {children}
                     </div>
                 </div>
+                {wide}
             </div>
         </section>
     )

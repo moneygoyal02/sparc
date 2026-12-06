@@ -150,6 +150,22 @@ export const topics = [
 export const audience =
     'Faculty members and researchers in Mechanical, Chemical, Thermal, Energy, and related fields, post-doctorates, Ph.D. scholars, postgraduate students, and industry professionals.'
 
+// ── Thermal lab ─────────────────────────────────────────────────────────────
+
+/**
+ * The words around the live thermal model. The model itself, and every number
+ * in it, is in src/lab/model.js.
+ */
+export const lab = {
+    lead: 'A live thermal model of the 19-cell pack, solved in your browser: one temperature for every cell. Set the load, the cooling and the spacing, then start a fault in a cell and see what the pack does with it.',
+    notes: {
+        title: 'How the model works',
+        how: 'Every cell is one temperature. A cell makes heat as current passes through it, trades heat with the cells beside it across the gap, by conduction through the air and by radiation, and loses heat to the air or to a cold plate. A cell that gets far too hot begins to heat itself: slowly near 90 °C, and beyond stopping near 200 °C.',
+        leftOut:
+            'Left out are the temperature differences inside a cell, the gas and flame a failing cell throws out, and the electrical circuit. Flame and hot gas often carry a failure from one cell to the next, so a real pack is less forgiving than this one. It is a model to learn from, not to design with.'
+    }
+}
+
 // ── Speakers ────────────────────────────────────────────────────────────────
 
 export const speakersLead =
