@@ -1,34 +1,54 @@
-import { programmeDays, programmeNotice } from '../data/workshop.js'
+import {
+    programmeDays,
+    programmeNotice,
+    programmeTimeZone
+} from '../data/workshop.js'
+import Arrow from './Arrow.jsx'
 import Section from './Section.jsx'
 
-function Day({ day }) {
+function Day({ day, index }) {
+    const next = programmeDays[index + 1]
+    const jump = next ?? programmeDays[index - 1]
+
     return (
-        <section className="day" data-reveal>
-            <h3 className="day-heading">
-                <span className="display">{day.title}</span>
-                <span className="label">{day.date}</span>
-            </h3>
+        <section className="day" id={day.id} data-reveal>
+            <header className="day-bar">
+                <h3 className="day-heading">
+                    <span className="display">{day.title}</span>
+                    <span className="label">{day.date}</span>
+                </h3>
+                {jump && (
+                    <a
+                        className="link day-jump"
+                        href={`#${jump.id}`}
+                        rel={next ? 'next' : 'prev'}
+                        aria-label={`Jump to ${jump.title}, ${jump.date}`}
+                    >
+                        {jump.title}
+                        <Arrow />
+                    </a>
+                )}
+            </header>
             <ol className="sessions">
                 {day.sessions.map((session) => (
                     <li
                         className={`session ${session.isBreak ? 'is-break' : ''}`}
                         key={`${session.time} ${session.title}`}
                     >
-                        <span className="label session-time">
-                            {session.time}
-                        </span>
-                        <div>
+                        <div className="session-slot label">
+                            <span className="session-time">{session.time}</span>
                             {session.label && (
-                                <p className="label session-label">
+                                <span className="session-label">
                                     {session.label}
-                                </p>
+                                </span>
                             )}
+                        </div>
+                        <div>
                             <h4 className="session-title">{session.title}</h4>
                             {session.speaker && (
                                 <p className="session-speaker">
-                                    {session.speaker}
-                                    {session.affiliation &&
-                                        `, ${session.affiliation}`}
+                                    <span>{session.speaker}</span>
+                                    {session.affiliation}
                                 </p>
                             )}
                         </div>
@@ -39,8 +59,9 @@ function Day({ day }) {
     )
 }
 
-/** The schedule, or a notice until it has been entered in the data file. */
 function Programme() {
+    const hasSchedule = programmeDays.length > 0
+
     return (
         <Section
             id="program"
@@ -51,17 +72,18 @@ function Programme() {
                     Programme <em>Schedule</em>
                 </>
             }
+            lead={hasSchedule && programmeTimeZone}
         >
-            {programmeDays.length === 0 ? (
+            {hasSchedule ? (
+                <div className="days">
+                    {programmeDays.map((day, index) => (
+                        <Day day={day} index={index} key={day.id} />
+                    ))}
+                </div>
+            ) : (
                 <p className="notice" data-reveal>
                     {programmeNotice}
                 </p>
-            ) : (
-                <div className="days">
-                    {programmeDays.map((day) => (
-                        <Day day={day} key={day.title} />
-                    ))}
-                </div>
             )}
         </Section>
     )

@@ -327,32 +327,142 @@ export const committee = [
 
 // ── Programme ───────────────────────────────────────────────────────────────
 
-/**
- * Shown while `days` is empty.
- */
+// Shown only if programmeDays is empty.
 export const programmeNotice =
     'Programme schedule will be announced soon. Stay tuned for updates.'
 
-/**
- * Add the schedule here once it is announced and it replaces the notice:
- *
- * {
- *     title: 'Day 1',
- *     date: 'December 18, 2026',
- *     sessions: [
- *         { time: '10.00 – 10.40 am', title: 'Inaugural Session' },
- *         {
- *             time: '11.00 – 11.50 am',
- *             label: 'Session 1',
- *             title: 'Title of the lecture',
- *             speaker: 'Name of the speaker',
- *             affiliation: 'Institution'
- *         },
- *         { time: '12.45 – 02.00 pm', title: 'Lunch Break', isBreak: true }
- *     ]
- * }
- */
-export const programmeDays = []
+export const programmeTimeZone = 'All times in IST (UTC+05:30).'
+
+// Both speakers give a talk on each day.
+const suraj = {
+    speaker: 'Mr. Suraj S D',
+    affiliation:
+        'Founder & CEO, Decibels Lab Pvt Ltd, Bengaluru, Karnataka, India'
+}
+
+const sahraei = {
+    speaker: 'Dr. Elham Sahraei',
+    affiliation:
+        'Associate Professor, Department of Mechanical Engineering, Temple University, USA'
+}
+
+export const programmeDays = [
+    {
+        id: 'day-1',
+        title: 'Day 1',
+        date: 'Friday, December 18, 2026',
+        sessions: [
+            { time: '10:00 am – 10:40 am', title: 'Inaugural Session' },
+            {
+                time: '10:40 am – 11:00 am',
+                title: 'High Tea Break',
+                isBreak: true
+            },
+            {
+                time: '11:00 am – 11:50 am',
+                label: 'Session 1',
+                title: "Heavy Lead to Lithium Light: A Mechanical Engineer's Perspective on Battery System Architecture",
+                speaker: 'Dr. Rabinder Singh Bharj',
+                affiliation:
+                    'Associate Professor, Department of Mechanical Engineering, National Institute of Technology Jalandhar, India'
+            },
+            {
+                time: '12:00 pm – 01:00 pm',
+                label: 'Session 2',
+                title: 'Insights of 2D Carbon Lattices and Heterostructures as Alkali-ion Batteries Materials',
+                speaker: 'Prof. T. J. Dhilip Kumar',
+                affiliation:
+                    'Professor, Department of Chemistry, Indian Institute of Technology Ropar, India'
+            },
+            {
+                time: '01:00 pm – 02:00 pm',
+                title: 'Lunch Break at The Snackers',
+                isBreak: true
+            },
+            {
+                time: '02:00 pm – 03:00 pm',
+                label: 'Session 3',
+                title: 'Modeling Approaches for Battery Cells and Battery Packs',
+                ...suraj
+            },
+            {
+                time: '03:00 pm – 04:00 pm',
+                label: 'Session 4',
+                title: 'Electrochemical and Multi-physics Modeling of Lithium-ion Batteries',
+                ...sahraei
+            },
+            { time: '04:00 pm – 04:15 pm', title: 'Tea Break', isBreak: true },
+            {
+                time: '04:15 pm – 05:30 pm',
+                label: 'Session 5',
+                title: 'Hands-on Training Session on Battery Thermal Management System',
+                speaker: 'Dr. T. Srinivas and Dr. Rajan Kumar',
+                affiliation: 'NIT Jalandhar, Punjab'
+            },
+            {
+                time: '07:30 pm – 08:30 pm',
+                title: 'Dinner at The Snackers',
+                isBreak: true
+            }
+        ]
+    },
+    {
+        id: 'day-2',
+        title: 'Day 2',
+        date: 'Saturday, December 19, 2026',
+        // The printed schedule repeats 8 and 9 and says 1 am for lunch.
+        // Follow the time order here: sessions 6–10 and lunch at 1 pm.
+        sessions: [
+            {
+                time: '10:00 am – 10:50 am',
+                label: 'Session 6',
+                title: 'Safety Modeling of Lithium-ion Batteries under Mechanical Loading',
+                ...sahraei
+            },
+            { time: '10:50 am – 11:10 am', title: 'Tea Break', isBreak: true },
+            {
+                time: '11:10 am – 12:00 pm',
+                label: 'Session 7',
+                title: 'BMS Fault Detection Algorithms',
+                ...suraj
+            },
+            {
+                time: '12:00 pm – 12:50 pm',
+                label: 'Session 8',
+                title: 'Industry/Application Perspective on Batteries/EVs',
+                speaker: 'Mr. Rahul Goyal',
+                affiliation: 'Founder & CEO, Republic Motors, Jalandhar, India'
+            },
+            {
+                time: '01:00 pm – 02:00 pm',
+                title: 'Lunch Break at The Snackers',
+                isBreak: true
+            },
+            {
+                time: '02:00 pm – 02:50 pm',
+                label: 'Session 9',
+                title: 'Temperature Regulation in Batteries Employing Phase Change Materials Through Innovative Configurations',
+                speaker: 'Dr. Manish Kumar Rathod',
+                affiliation:
+                    'Associate Professor, Department of Mechanical Engineering, National Institute of Technology Surat, India'
+            },
+            {
+                time: '02:50 pm – 03:40 pm',
+                label: 'Session 10',
+                title: 'Machine Learning Framework for Early Life Prognostics of Battery Health and Degradation Modes',
+                speaker: 'Dr. Saurabh Saxena',
+                affiliation:
+                    'Centre for Automotive Research and Tribology, Indian Institute of Technology Delhi, India'
+            },
+            { time: '03:40 pm – 04:15 pm', title: 'Valedictory Session' },
+            {
+                time: '04:15 pm – 04:45 pm',
+                title: 'Valedictory Tea',
+                isBreak: true
+            }
+        ]
+    }
+]
 
 // ── Registration ────────────────────────────────────────────────────────────
 

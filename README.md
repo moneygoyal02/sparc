@@ -21,8 +21,9 @@ npm test         # checks the thermal model (needs Node 21 or newer)
 All text, people, fees and links live in one file: `src/data/workshop.js`.
 Edit it and the layout follows; no component needs to change.
 
-- **Programme** – add the days to `programmeDays` (the format is shown in a
-  comment there). While it is empty the site shows `programmeNotice`.
+- **Programme** – edit `programmeDays` in time order, keeping each day's `id`
+  stable for links. Mark breaks and meals with `isBreak: true`. If the list is
+  empty, the site shows `programmeNotice` instead of the schedule.
 - **People** – each photo is written as `photo(file, x, y, zoom)`. `x` and `y`
   say where the face is in the picture, in percent, and `zoom` enlarges a face
   that is small in its photo. Put the image in `public/assets/images/`.

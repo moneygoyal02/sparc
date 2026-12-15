@@ -366,15 +366,44 @@
     gap: clamp(2.5rem, 5vw, 3.5rem);
 }
 
+/* Keep the date and day link below the fixed header while scrolling. */
+.day-bar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
 .day-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1rem;
-    padding-bottom: 1rem;
+    gap: 0.35rem 1rem;
 }
 
 .day-heading .display {
     font-size: var(--size-heading);
+}
+
+.day-jump {
+    flex: none;
+    min-height: 2.75rem;
+    font-size: var(--size-small);
+}
+
+.day-jump .arrow {
+    color: var(--accent-ink);
+    rotate: 90deg;
+}
+
+.day-jump[rel='prev'] .arrow {
+    rotate: -90deg;
 }
 
 .session {
@@ -382,15 +411,22 @@
     grid-template-columns: 11rem minmax(0, 1fr);
     gap: 0.4rem 2rem;
     padding: 1.1rem 0;
+}
+
+.session + .session {
     border-top: 1px solid var(--line);
 }
 
-.session-time {
-    padding-top: 0.3rem;
+.session-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.25rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
 }
 
 .session-label {
-    margin-bottom: 0.25rem;
     color: var(--accent-ink);
 }
 
@@ -399,12 +435,20 @@
     font-weight: 600;
     letter-spacing: -0.012em;
     line-height: 1.4;
+    text-wrap: pretty;
 }
 
 .session-speaker {
-    margin-top: 0.2rem;
+    margin-top: 0.4rem;
     color: var(--ink-muted);
     font-size: var(--size-small);
+    line-height: 1.5;
+}
+
+.session-speaker span {
+    display: block;
+    color: var(--ink-soft);
+    font-weight: 500;
 }
 
 .session.is-break .session-title {
@@ -485,6 +529,24 @@
     .aside-row,
     .session {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .day-bar {
+        gap: 0.5rem;
+    }
+
+    .day-heading {
+        column-gap: 0.6rem;
+    }
+
+    .day-heading .label {
+        letter-spacing: 0.04em;
+    }
+
+    .session-slot {
+        flex-flow: row wrap;
+        justify-content: space-between;
+        padding-top: 0;
     }
 
     .expert {
